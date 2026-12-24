@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Salon Meridijan · Kuća satova, Beograd</title>
+<meta name="description" content="Salon Meridijan, kuća satova u Beogradu. Klasični satovi sa rimskim brojevima, hronografi, ženski modeli i limitirane serije, uz časovničarski atelje.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1726'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23D2B47C' stroke-width='1.5'/%3E%3Cpath d='M16 8v8l5 3' stroke='%23D2B47C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant";src:url("assets/fonts/cormorant.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("assets/fonts/cormorant-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --navy:#0E1726;--navy2:#162236;--navy3:#1C2A41;
+  --ivory:#F7F3EC;--cream:#EFE9DE;--stone:#DDD4C4;
+  --gold:#B8955A;--gold2:#D2B47C;--ink:#141922;
+  --serif:"Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Jakarta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hair:rgba(184,149,90,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:min(1240px,100% - 96px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Buttons: rectangular, sharp corners */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;font:500 13px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-line{background:transparent;color:var(--ivory);border-color:rgba(210,180,124,.6)}
+.btn-line:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn-navy{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.btn-navy:hover{background:var(--navy3)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(210,180,124,.28)}
+.hdr-in{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ivory)}
+.brand svg{width:38px;height:38px;flex:none}
+.brand-name{font-family:var(--serif);font-size:24px;letter-spacing:.22em;text-transform:uppercase;line-height:1}
+.brand-sub{display:block;font:500 9.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin-top:6px}
+.nav{display:flex;align-items:center;gap:36px}
+.nav a{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:rgba(247,243,236,.82);padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--gold2);border-bottom-color:var(--gold2)}
+.nav .nav-cta{color:var(--navy);background:var(--gold);padding:13px 20px;border-bottom:0}
+.nav .nav-cta:hover{background:var(--gold2);color:var(--navy)}
+.burger{display:none;width:48px;height:48px;background:transparent;border:1px solid rgba(210,180,124,.5);padding:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--gold2);transition:transform .3s,opacity .2s,top .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+/* Hero: architectural split */
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);background:var(--navy);min-height:calc(100vh - 84px);min-height:calc(100svh - 84px)}
+.hero-text{color:var(--ivory);display:flex;flex-direction:column;justify-content:center;padding:72px clamp(40px,6vw,104px) 72px max(48px,calc((100vw - 1240px)/2))}
+.hero-kicker{display:flex;align-items:center;gap:18px;font:500 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.hero-kicker .rn{font-family:var(--serif);font-size:20px;letter-spacing:.18em;color:var(--gold2)}
+.hero-kicker i{display:block;width:56px;height:1px;background:rgba(210,180,124,.55)}
+.hero h1{font-size:clamp(48px,5.4vw,82px);margin:30px 0 26px;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero-lead{max-width:500px;font-size:17px;color:rgba(247,243,236,.8);font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:56px;border-top:1px solid rgba(210,180,124,.3);padding-top:24px}
+.hero-meta div{padding-right:34px;margin-right:34px;border-right:1px solid rgba(210,180,124,.25)}
+.hero-meta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-meta b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--gold2);letter-spacing:.08em}
+.hero-meta span{display:block;font-size:12px;letter-spacing:.06em;color:rgba(247,243,236,.68);margin-top:4px}
+.hero-photo{position:relative;background:var(--navy2);border-left:1px solid rgba(210,180,124,.35)}
+.hero-photo img{position:absolute;inset:0}
+
+/* Section markers */
+.sec{padding:120px 0}
+.marker{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.marker .num{font-family:var(--serif);font-size:30px;line-height:1;color:var(--gold);letter-spacing:.06em;min-width:34px}
+.marker .lbl{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.marker.light .num,.marker.light .lbl{color:var(--gold2)}
+.sec-title{font-size:clamp(38px,4.2vw,60px);font-weight:400}
+
+/* I — live dial */
+.dial-sec{background:var(--cream);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.dial-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0;align-items:stretch}
+.dial-block{background:var(--navy);padding:64px 48px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid var(--navy)}
+.dial-block::before{content:"";position:absolute;inset:14px;border:1px solid rgba(210,180,124,.35);pointer-events:none}
+.dial-svg{width:min(420px,100%);height:auto;display:block;position:relative}
+.dial-readout{position:relative;margin-top:28px;text-align:center;color:var(--ivory)}
+.dial-readout .t{font-family:var(--serif);font-size:34px;letter-spacing:.16em;color:var(--gold2);font-variant-numeric:tabular-nums}
+.dial-readout .d{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,243,236,.62);margin-top:6px}
+.dial-copy{padding:64px 0 64px clamp(40px,5vw,84px);display:flex;flex-direction:column;justify-content:center}
+.dial-copy .sec-title{margin-bottom:22px}
+.dial-copy .lead{font-size:17px;color:#3a4050;max-width:560px}
+.craft{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--hair)}
+.craft li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:start}
+.craft .rn{font-family:var(--serif);font-size:26px;color:var(--gold);line-height:1.1;letter-spacing:.05em}
+.craft h3{font-size:24px;font-weight:600;margin-bottom:4px}
+.craft p{font-size:15px;color:#4a5060}
+
+/* II — collection */
+.coll-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:44px}
+.coll-head .lead{color:#4a5060;font-size:16.5px;max-width:460px;justify-self:end}
+.filters{display:flex;flex-wrap:wrap;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:48px}
+.filter{appearance:none;background:transparent;border:0;border-right:1px solid var(--hair);padding:18px 28px;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#4a5060;cursor:pointer;position:relative;transition:color .2s,background-color .2s}
+.filter:first-child{border-left:1px solid var(--hair)}
+.filter:hover{color:var(--ink)}
+.filter[aria-pressed="true"]{color:var(--ivory);background:var(--navy)}
+.filter[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px}
+.item{grid-column:span 4;display:flex;flex-direction:column}
+.item.feature{grid-column:span 7}
+.item.side{grid-column:span 5}
+.item[hidden],.item.wide[hidden]{display:none}
+.item.wide{grid-column:span 12;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.item.wide .frame{aspect-ratio:3/4}
+.item.wide .cap{border-top:1px solid var(--stone);border-left:0;display:flex;flex-direction:column;justify-content:center;padding:40px 48px}
+.item.wide .cap h3{font-size:40px}
+.item.wide .specs{max-width:560px}
+.frame{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--cream);border:1px solid var(--stone)}
+.item.feature .frame{aspect-ratio:4/3}
+.item.side .frame{aspect-ratio:auto;flex:1 1 auto;min-height:420px}
+.cap{background:var(--ivory);border:1px solid var(--stone);border-top:0;padding:22px 24px 24px}
+.cap-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cap h3{font-size:28px;font-weight:500}
+.cap .price{font-family:var(--serif);font-size:24px;color:var(--gold);white-space:nowrap;letter-spacing:.02em}
+.cap .kind{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;border-top:1px solid var(--stone)}
+.specs div{padding:12px 10px 0 0}
+.specs dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a7568}
+.specs dd{margin:3px 0 0;font-size:14px;color:var(--ink);white-space:nowrap}
+.item.feature .cap h3{font-size:32px}
+.empty{display:none;padding:40px;text-align:center;color:#4a5060;border:1px solid var(--stone)}
+
+/* III — atelier */
+.atelier{background:var(--navy);color:var(--ivory)}
+.atl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.atl-photos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:auto auto;gap:20px}
+.atl-photos figure{margin:0;border:1px solid rgba(210,180,124,.35);background:var(--navy2);overflow:hidden}
+.atl-photos .p1{grid-column:1 / span 2;aspect-ratio:4/3}
+.atl-photos .p2{grid-column:1 / span 1;aspect-ratio:4/3}
+.atl-note{grid-column:2;background:var(--navy2);border:1px solid rgba(210,180,124,.35);padding:22px;display:flex;flex-direction:column;justify-content:center}
+.atl-note .rn{font-family:var(--serif);font-size:40px;color:var(--gold2);line-height:1}
+.atl-note p{font-size:13px;color:rgba(247,243,236,.75);margin-top:10px;letter-spacing:.02em}
+.atl-copy .sec-title{margin-bottom:22px}
+.atl-copy .lead{color:rgba(247,243,236,.78);font-size:17px;max-width:520px}
+.services{list-style:none;margin:38px 0 0;padding:0;border-top:1px solid rgba(210,180,124,.3)}
+.services li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid rgba(210,180,124,.3)}
+.services .rn{font-family:var(--serif);font-size:24px;color:var(--gold2);line-height:1.15}
+.services h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:4px}
+.services p{font-size:14.5px;color:rgba(247,243,236,.7)}
+
+/* IV — visit */
+.visit-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;border:1px solid var(--stone)}
+.visit-info{background:var(--cream);padding:56px 48px;border-right:1px solid var(--stone)}
+.visit-info .sec-title{margin-bottom:20px}
+.visit-info .lead{color:#4a5060}
+.info-list{margin:36px 0 0;border-top:1px solid var(--hair)}
+.info-list div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.info-list dt{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.info-list dd{margin:0;font-size:15.5px}
+.info-list a{text-decoration:none;border-bottom:1px solid var(--hair)}
+.visit-form{background:var(--ivory);padding:56px 48px}
+.visit-form h3{font-size:30px;margin-bottom:8px}
+.visit-form .sub{font-size:14.5px;color:#4a5060;margin-bottom:28px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin-bottom:20px}
+.field label{display:block;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#5a5548;margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;font:400 15px/1.4 var(--sans);color:var(--ink);background:#fff;border:1px solid #CFC5B3;border-radius:0;padding:14px 14px;outline:none;transition:border-color .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.form-note{font-size:12.5px;color:#7a7568;margin-top:14px}
+.form-ok{display:none;margin-top:18px;padding:16px 18px;background:var(--navy);color:var(--ivory);border-left:3px solid var(--gold);font-size:14.5px}
+.form-ok.show{display:block}
+.map{margin-top:40px;border:1px solid var(--stone);background:var(--cream)}
+.map iframe{display:block;width:100%;height:380px;border:0;filter:grayscale(.35) sepia(.12) contrast(.96)}
+.map-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px;background:var(--navy);color:var(--ivory);font-size:13px;letter-spacing:.06em}
+.map-cap span:first-child{font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--gold2)}
+
+/* Footer */
+.ftr{background:var(--navy);color:rgba(247,243,236,.72);border-top:1px solid rgba(210,180,124,.3)}
+.ftr-in{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding:64px 0 48px}
+.ftr .brand-name{color:var(--ivory)}
+.ftr p{font-size:14px;margin-top:16px;max-width:320px}
+.ftr h4{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:6px 0 18px}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li{font-size:14px;margin-bottom:8px}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--gold2)}
+.ftr-rn{font-family:var(--serif);font-size:22px;letter-spacing:.3em;color:rgba(210,180,124,.7);margin-top:22px}
+.ftr-bottom{border-top:1px solid rgba(210,180,124,.22);padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.ftr-bottom .demo{color:var(--gold2);letter-spacing:.04em}
+
+/* Responsive */
+@media (max-width:1080px){
+  .wrap{width:min(1240px,100% - 64px)}
+  .nav{gap:24px}
+  .hero-text{padding-left:40px}
+  .item,.item.feature,.item.side{grid-column:span 6}
+  .item.feature .frame,.item.side .frame{aspect-ratio:3/4;min-height:0;flex:none}
+  .item.wide{grid-column:span 12}
+  .atl-grid{gap:48px}
+}
+@media (max-width:860px){
+  .wrap{width:calc(100% - 40px)}
+  .hdr-in{height:72px}
+  .burger{display:block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--navy2);border-bottom:1px solid rgba(210,180,124,.35);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 22px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .38s ease,opacity .28s ease,visibility 0s linear .38s}
+  .nav.open{max-height:520px;opacity:1;visibility:visible;transition:max-height .38s ease,opacity .28s ease,visibility 0s}
+  .nav a{padding:17px 4px;border-bottom:1px solid rgba(210,180,124,.18);font-size:13px}
+  .nav .nav-cta{margin-top:16px;text-align:center;padding:16px;border-bottom:0}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-photo{order:-1;border-left:0;border-bottom:1px solid rgba(210,180,124,.35);aspect-ratio:4/5}
+  .hero-photo img{object-position:center 45%}
+  .hero-text{padding:44px 20px 56px}
+  .hero h1{font-size:46px;margin:22px 0 18px}
+  .hero-lead{font-size:16px}
+  .hero-cta{margin-top:30px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-meta{margin-top:40px;grid-template-columns:repeat(3,1fr)}
+  .hero-meta div{padding-right:12px;margin-right:12px}
+  .hero-meta b{font-size:22px}
+  .hero-meta span{font-size:11px}
+  .sec{padding:76px 0}
+  .dial-grid{grid-template-columns:1fr}
+  .dial-block{padding:52px 28px 34px}
+  .dial-svg{width:min(330px,100%)}
+  .dial-copy{padding:44px 0 0}
+  .coll-head{grid-template-columns:1fr;gap:18px;margin-bottom:32px}
+  .coll-head .lead{justify-self:start}
+  .filters{display:grid;grid-template-columns:1fr 1fr;margin-bottom:36px}
+  .filter{border-right:1px solid var(--hair);border-left:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:16px 10px;margin-left:-1px}
+  .filter:first-child{grid-column:1 / span 2;margin-left:0}
+  .grid{grid-template-columns:1fr;gap:36px}
+  .item,.item.feature,.item.side{grid-column:auto}
+  .item .frame,.item.feature .frame,.item.side .frame{aspect-ratio:3/4}
+  .item.wide{display:flex;flex-direction:column;grid-column:auto}
+  .item.wide .cap{border-top:0;border-left:1px solid var(--stone);padding:20px 18px 22px}
+  .item.wide .cap h3{font-size:28px}
+  .atl-grid{grid-template-columns:1fr;gap:44px}
+  .atl-photos{order:2}
+  .visit-grid{grid-template-columns:1fr}
+  .visit-info{border-right:0;border-bottom:1px solid var(--stone);padding:40px 22px}
+  .visit-form{padding:40px 22px}
+  .info-list div{grid-template-columns:104px 1fr}
+  form .row{grid-template-columns:1fr;gap:0}
+  .map iframe{height:300px}
+  .ftr-in{grid-template-columns:1fr;gap:32px;padding:48px 0 36px}
+}
+@media (max-width:420px){
+  .brand-name{font-size:21px}
+  .brand svg{width:34px;height:34px}
+  .specs{grid-template-columns:1fr 1fr}
+  .cap{padding:20px 18px 22px}
+  .atl-photos{grid-template-columns:1fr}
+  .atl-photos .p1,.atl-photos .p2,.atl-note{grid-column:1}
+  .atl-note{flex-direction:row;align-items:center;gap:18px}
+  .atl-note p{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#vrh" aria-label="Salon Meridijan, početna">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D2B47C" stroke-width="1"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#D2B47C" stroke-width=".5" opacity=".6"/><path d="M20 3.5v3M20 33.5v3M3.5 20h3M33.5 20h3" stroke="#D2B47C" stroke-width="1"/><path d="M20 11v9l6 3.5" stroke="#F7F3EC" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <span><span class="brand-name">Meridijan</span><span class="brand-sub">Salon satova · MMXII</span></span>
+    </a>
+    <button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Otvori meni"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Glavna navigacija">
+      <a href="#brojcanik">Brojčanik</a>
+      <a href="#kolekcija">Kolekcija</a>
+      <a href="#atelje">Atelje i servis</a>
+      <a href="#termin">Kontakt</a>
+      <a class="nav-cta" href="#termin">Privatni termin</a>
+    </nav>
+  </div>
+</header>
+
+<main id="vrh">
+  <!-- HERO -->
+  <section class="hero" aria-label="Uvod">
+    <div class="hero-text">
+      <div class="hero-kicker"><span class="rn">I – XII</span><i></i><span>Est. MMXII</span></div>
+      <h1>Vreme mereno <em>rimskim</em> brojevima.</h1>
+      <p class="hero-lead">Salon Meridijan je kuća satova posvećena klasičnoj časovničarskoj tradiciji. Birani mehanizmi, ručno polirana kućišta i brojčanici na kojima svaki sat ima svoje mesto.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#kolekcija">Pogledajte kolekciju</a>
+        <a class="btn btn-line" href="#termin">Zakažite privatni termin</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>XII</b><span>godina tradicije</span></div>
+        <div><b>VI</b><span>modela u kolekciji</span></div>
+        <div><b>V</b><span>godina garancije</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/img/hero.webp" width="864" height="1152" alt="Zlatni klasični sat sa brojčanikom od slonovače i rimskim brojevima, na crnom kožnom kaišu" fetchpriority="high">
+    </div>
+  </section>
+
+  <!-- I -->
+  <section class="sec dial-sec" id="brojcanik">
+    <div class="wrap dial-grid">
+      <div class="dial-block">
+        <svg class="dial-svg" id="dial" viewBox="0 0 400 400" role="img" aria-label="Živi analogni brojčanik sa rimskim brojevima koji pokazuje trenutno vreme"></svg>
+        <div class="dial-readout">
+          <div class="t" id="dialTime">--:--:--</div>
+          <div class="d" id="dialDate">Beogradsko vreme</div>
+        </div>
+      </div>
+      <div class="dial-copy">
+        <div class="marker"><span class="num">I</span><span class="lbl">Horološki potpis</span></div>
+        <h2 class="sec-title">Živi brojčanik</h2>
+        <p class="lead">Rimski brojevi su jezik klasičnog časovničarstva. Na našem brojčaniku vreme teče uživo, baš kao u mehanizmu svakog sata koji izlazi iz našeg ateljea.</p>
+        <ul class="craft">
+          <li><span class="rn">I</span><div><h3>Švajcarski automatski mehanizmi</h3><p>Pouzdani automatski kalibri sa rezervom snage do 48 sati, regulisani u pet položaja.</p></div></li>
+          <li><span class="rn">II</span><div><h3>Safirno staklo</h3><p>Safirno staklo otporno na ogrebotine, sa antirefleksnim slojem sa unutrašnje strane.</p></div></li>
+          <li><span class="rn">III</span><div><h3>Ručno polirana kućišta</h3><p>Naizmenično polirane i brušene površine, dorađene rukom naših časovničara.</p></div></li>
+          <li><span class="rn">IV</span><div><h3>Kožni kaiševi</h3><p>Teleća i aligatorska koža, ručno prošivena, uz kopču od čelika ili zlata.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- II -->
+  <section class="sec" id="kolekcija">
+    <div class="wrap">
+      <div class="coll-head">
+        <div>
+          <div class="marker"><span class="num">II</span><span class="lbl">Kolekcija</span></div>
+          <h2 class="sec-title">Kolekcija satova</h2>
+        </div>
+        <p class="lead">Šest modela iz kuće Meridijan, svaki nazvan po jednom beogradskom kraju. Izaberite liniju koja vam najviše odgovara.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter kolekcije">
+        <button class="filter" data-f="sve" aria-pressed="true">Sve</button>
+        <button class="filter" data-f="klasicni" aria-pressed="false">Klasični</button>
+        <button class="filter" data-f="hronografi" aria-pressed="false">Hronografi</button>
+        <button class="filter" data-f="zenski" aria-pressed="false">Ženski</button>
+        <button class="filter" data-f="limitirane" aria-pressed="false">Limitirane serije</button>
+      </div>
+      <div class="grid" id="grid">
+        <article class="item feature" data-cat="klasicni">
+          <div class="frame"><img src="assets/img/kolekcija-savamala.webp" width="864" height="1152" alt="Zlatni klasični sat sa šampanj brojčanikom i rimskim brojevima" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Savamala</h3><span class="price">4.200 €</span></div>
+            <div class="kind">Klasični</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Automatski M-02</dd></div><div><dt>Kućište</dt><dd>39 mm, žuto zlato</dd></div><div><dt>Brojčanik</dt><dd>Šampanj</dd></div></dl>
+          </div>
+        </article>
+        <article class="item side" data-cat="limitirane">
+          <div class="frame"><img src="assets/img/kolekcija-terazije.webp" width="864" height="1152" alt="Limitirani sat u zlatnom kućištu sa teget brojčanikom, zlatnim rimskim brojevima i malim sekundarom" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Terazije</h3><span class="price">Na upit</span></div>
+            <div class="kind">Limitirane serije · XII komada</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Automatski M-L7</dd></div><div><dt>Kućište</dt><dd>40 mm, šampanj zlato</dd></div><div><dt>Brojčanik</dt><dd>Ponoćno plavi</dd></div></dl>
+          </div>
+        </article>
+        <article class="item" data-cat="klasicni">
+          <div class="frame"><img src="assets/img/kolekcija-kalemegdan.webp" width="864" height="1152" alt="Čelični klasični sat sa brojčanikom od slonovače, rimskim brojevima i teget kožnim kaišem" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Kalemegdan</h3><span class="price">2.400 €</span></div>
+            <div class="kind">Klasični</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Automatski M-01</dd></div><div><dt>Kućište</dt><dd>40 mm, čelik</dd></div><div><dt>Brojčanik</dt><dd>Slonovača</dd></div></dl>
+          </div>
+        </article>
+        <article class="item" data-cat="hronografi">
+          <div class="frame"><img src="assets/img/kolekcija-dorcol.webp" width="864" height="1152" alt="Hronograf sa čeličnim kućištem, teget brojčanikom i braon kožnim kaišem" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Dorćol</h3><span class="price">3.800 €</span></div>
+            <div class="kind">Hronografi</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Hronograf M-C4</dd></div><div><dt>Kućište</dt><dd>41 mm, čelik</dd></div><div><dt>Brojčanik</dt><dd>Ponoćno plavi</dd></div></dl>
+          </div>
+        </article>
+        <article class="item" data-cat="zenski">
+          <div class="frame"><img src="assets/img/kolekcija-kosancicev.webp" width="864" height="1152" alt="Ženski sat od roze zlata sa sedefastim brojčanikom, rimskim brojevima i teget kaišem" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Kosančićev</h3><span class="price">1.900 €</span></div>
+            <div class="kind">Ženski</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Kvarcni M-Q2</dd></div><div><dt>Kućište</dt><dd>32 mm, roze zlato</dd></div><div><dt>Brojčanik</dt><dd>Sedefasti</dd></div></dl>
+          </div>
+        </article>
+        <article class="item wide" data-cat="limitirane">
+          <div class="frame"><img src="assets/img/kolekcija-skadarlija.webp" width="864" height="1152" alt="Skeletni sat sa vidljivim mehanizmom, srebrnim prstenom sa rimskim brojevima i crnim kaišem" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>Skadarlija</h3><span class="price">Na upit</span></div>
+            <div class="kind">Limitirane serije · skeletni</div>
+            <dl class="specs"><div><dt>Mehanizam</dt><dd>Skeletni M-S3</dd></div><div><dt>Kućište</dt><dd>42 mm, čelik</dd></div><div><dt>Brojčanik</dt><dd>Otvoreni, srebrni</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- III -->
+  <section class="sec atelier" id="atelje">
+    <div class="wrap atl-grid">
+      <div class="atl-photos">
+        <figure class="p1"><img src="assets/img/atelje-majstor.webp" width="1152" height="864" alt="Časovničar pincetom i lupom popravlja mehanički sat na radnoj klupi" loading="lazy"></figure>
+        <figure class="p2"><img src="assets/img/atelje-klupa.webp" width="1152" height="864" alt="Otvoren mehanički sat na klupi časovničara, okružen alatom i kožnim kaiševima" loading="lazy"></figure>
+        <div class="atl-note"><span class="rn">III</span><p>Svaki servis radimo u sopstvenom ateljeu, bez slanja satova van kuće.</p></div>
+      </div>
+      <div class="atl-copy">
+        <div class="marker light"><span class="num">III</span><span class="lbl">Atelje</span></div>
+        <h2 class="sec-title">Časovničarski atelje i servis</h2>
+        <p class="lead">Sat je mehanizam koji traži pažnju. Naši časovničari brinu o svakom satu sa istom strpljivošću, od redovnog servisa do restauracije porodičnih primeraka.</p>
+        <ul class="services">
+          <li><span class="rn">I</span><div><h3>Kompletan servis mehanizma</h3><p>Rastavljanje, čišćenje, podmazivanje i regulacija, uz proveru vodootpornosti.</p></div></li>
+          <li><span class="rn">II</span><div><h3>Ultrazvučno čišćenje</h3><p>Kućište i narukvica vraćaju sjaj, a po želji radimo i ponovno poliranje.</p></div></li>
+          <li><span class="rn">III</span><div><h3>Zamena i prilagođavanje kaiša</h3><p>Kožni kaiševi po meri, u više boja i završnih obrada, ugrađeni u salonu.</p></div></li>
+          <li><span class="rn">IV</span><div><h3>Provera autentičnosti</h3><p>Pregled mehanizma, serijskog broja i dokumentacije, uz pisani izveštaj.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV -->
+  <section class="sec" id="termin">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div class="visit-info">
+          <div class="marker"><span class="num">IV</span><span class="lbl">Salon</span></div>
+          <h2 class="sec-title">Privatni termin u salonu</h2>
+          <p class="lead">Pozivamo vas na privatno razgledanje kolekcije, uz kafu i savet našeg časovničara, bez žurbe i bez drugih posetilaca.</p>
+          <dl class="info-list">
+            <div><dt>Adresa</dt><dd>Knez Mihailova 42<br>11000 Beograd</dd></div>
+            <div><dt>E-pošta</dt><dd><a href="mailto:salon@meridijan-satovi.rs">salon@meridijan-satovi.rs</a></dd></div>
+            <div><dt>Radno vreme</dt><dd>Ponedeljak – petak: 10 – 19 h<br>Subota: 10 – 16 h<br>Nedelja: samo uz zakazan termin</dd></div>
+          </dl>
+        </div>
+        <div class="visit-form">
+          <h3>Zakažite razgledanje</h3>
+          <p class="sub">Ostavite podatke i javićemo vam se e-poštom da potvrdimo termin.</p>
+          <form id="bookForm" novalidate>
+            <div class="row">
+              <div class="field"><label for="ime">Ime i prezime</label><input id="ime" name="ime" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="email">E-pošta</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="datum">Željeni datum</label><input id="datum" name="datum" type="date"></div>
+              <div class="field"><label for="interes">Interesuje vas</label>
+                <select id="interes" name="interes"><option>Klasični satovi</option><option>Hronografi</option><option>Ženski satovi</option><option>Limitirane serije</option><option>Servis sata</option></select></div>
+            </div>
+            <div class="field"><label for="poruka">Poruka</label><textarea id="poruka" name="poruka" placeholder="Npr. model koji želite da pogledate"></textarea></div>
+            <button class="btn btn-navy" type="submit">Pošaljite zahtev</button>
+            <p class="form-note">Privatni termini traju oko 45 minuta.</p>
+            <div class="form-ok" id="formOk" role="status">Hvala vam. Vaš zahtev za privatni termin je zabeležen, a potvrdu šaljemo e-poštom.</div>
+          </form>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Mapa: Knez Mihailova 42, Beograd" src="https://maps.google.com/maps?q=Knez%20Mihailova%2042%2C%20Beograd&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-cap"><span>Salon Meridijan</span><span>Knez Mihailova 42, 11000 Beograd</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div>
+      <a class="brand" href="#vrh"><span><span class="brand-name">Meridijan</span><span class="brand-sub">Salon satova · MMXII</span></span></a>
+      <p>Kuća satova u Beogradu. Klasična časovnička tradicija, rimski brojevi i pažnja posvećena svakom detalju.</p>
+      <div class="ftr-rn">I · II · III · IV · V · VI</div>
+    </div>
+    <div>
+      <h4>Salon</h4>
+      <ul><li>Knez Mihailova 42, 11000 Beograd</li><li><a href="mailto:salon@meridijan-satovi.rs">salon@meridijan-satovi.rs</a></li></ul>
+    </div>
+    <div>
+      <h4>Navigacija</h4>
+      <ul><li><a href="#brojcanik">Živi brojčanik</a></li><li><a href="#kolekcija">Kolekcija satova</a></li><li><a href="#atelje">Atelje i servis</a></li><li><a href="#termin">Privatni termin</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap ftr-bottom">
+    <span>© MMXXVI Salon Meridijan</span>
+    <span class="demo">Demo sajt · WebGlow Studio (@webglowstudioana)</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var b=document.getElementById('burger'), n=document.getElementById('nav');
+  function setOpen(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Zatvori meni':'Otvori meni');}
+  b.addEventListener('click',function(){setOpen(!n.classList.contains('open'));});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>860)setOpen(false);});
+
+  // Collection filter
+  var fs=[].slice.call(document.querySelectorAll('.filter')), items=[].slice.call(document.querySelectorAll('.item'));
+  fs.forEach(function(f){f.addEventListener('click',function(){
+    var v=f.dataset.f;
+    fs.forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});
+    items.forEach(function(it){it.hidden=!(v==='sve'||it.dataset.cat===v);});
+  });});
+
+  // Booking form (demo)
+  var form=document.getElementById('bookForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ime=form.ime, em=form.email;
+    if(!ime.value.trim()){ime.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){em.focus();return;}
+    document.getElementById('formOk').classList.add('show');
+    form.reset();
+  });
+
+  // Live Roman-numeral dial
+  var svg=document.getElementById('dial'), NS='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  var defs=el('defs',{});
+  var g1=el('radialGradient',{id:'dialFace',cx:'50%',cy:'42%',r:'65%'},defs);
+  el('stop',{offset:'0%','stop-color':'#FBF8F2'},g1);el('stop',{offset:'70%','stop-color':'#F3EEE4'},g1);el('stop',{offset:'100%','stop-color':'#E4DCCA'},g1);
+  var g2=el('linearGradient',{id:'bezel',x1:'0',y1:'0',x2:'1',y2:'1'},defs);
+  el('stop',{offset:'0%','stop-color':'#E6CE9C'},g2);el('stop',{offset:'45%','stop-color':'#B8955A'},g2);el('stop',{offset:'100%','stop-color':'#8C6E3E'},g2);
+  // case
+  el('circle',{cx:200,cy:200,r:196,fill:'url(#bezel)'});
+  el('circle',{cx:200,cy:200,r:188,fill:'#0E1726'});
+  el('circle',{cx:200,cy:200,r:184,fill:'none',stroke:'#D2B47C','stroke-width':.8,opacity:.7});
+  el('circle',{cx:200,cy:200,r:180,fill:'url(#dialFace)'});
+  // guilloché: concentric rings + fine radial engine-turned lines
+  for(var r=40;r<=112;r+=6){el('circle',{cx:200,cy:200,r:r,fill:'none',stroke:'#B8955A','stroke-width':.45,opacity:.28});}
+  for(var a=0;a<360;a+=3){var t=a*Math.PI/180;el('line',{x1:200+Math.cos(t)*36,y1:200+Math.sin(t)*36,x2:200+Math.cos(t)*114,y2:200+Math.sin(t)*114,stroke:'#B8955A','stroke-width':.3,opacity:.16});}
+  el('circle',{cx:200,cy:200,r:118,fill:'none',stroke:'#B8955A','stroke-width':.7,opacity:.55});
+  el('circle',{cx:200,cy:200,r:34,fill:'none',stroke:'#B8955A','stroke-width':.6,opacity:.5});
+  // minute track
+  for(var m=0;m<60;m++){var tm=(m*6-90)*Math.PI/180, big=m%5===0;var r1=big?160:164, r2=170;
+    el('line',{x1:200+Math.cos(tm)*r1,y1:200+Math.sin(tm)*r1,x2:200+Math.cos(tm)*r2,y2:200+Math.sin(tm)*r2,stroke:'#141922','stroke-width':big?1.6:.7,opacity:big?.9:.6});}
+  el('circle',{cx:200,cy:200,r:172,fill:'none',stroke:'#141922','stroke-width':.6,opacity:.5});
+  el('circle',{cx:200,cy:200,r:158,fill:'none',stroke:'#141922','stroke-width':.4,opacity:.35});
+  // Roman numerals
+  var RN=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  RN.forEach(function(s,i){
+    var ang=(i*30-90)*Math.PI/180, x=200+Math.cos(ang)*136, y=200+Math.sin(ang)*136;
+    var tx=el('text',{x:x,y:y,'text-anchor':'middle','dominant-baseline':'central','font-family':'Cormorant, Georgia, serif','font-weight':'600','font-size':i%3===0?'30':'27',fill:'#141922','letter-spacing':'.5'});
+    tx.textContent=s;
+  });
+  // signature
+  var sg=el('text',{x:200,y:252,'text-anchor':'middle','font-family':'Cormorant, Georgia, serif','font-size':'13','letter-spacing':'4',fill:'#8C6E3E'});sg.textContent='MERIDIJAN';
+  var sg2=el('text',{x:200,y:150,'text-anchor':'middle','font-family':'Cormorant, Georgia, serif','font-size':'11','letter-spacing':'3',fill:'#8C6E3E'});sg2.textContent='BEOGRAD';
+  // hands
+  function hand(len,tail,w,color){var g=el('g',{});el('path',{d:'M'+(-w/2)+' '+tail+' L'+(-w/3)+' '+(-len)+' L'+(w/3)+' '+(-len)+' L'+(w/2)+' '+tail+' Z',fill:color},g);return g;}
+  var hh=hand(92,18,7,'#141922'), mh=hand(138,22,5,'#141922'), sh=el('g',{});
+  el('line',{x1:0,y1:30,x2:0,y2:-150,stroke:'#B8955A','stroke-width':1.4},sh);
+  el('circle',{cx:0,cy:20,r:4.5,fill:'none',stroke:'#B8955A','stroke-width':1.4},sh);
+  [hh,mh,sh].forEach(function(g){g.setAttribute('transform','translate(200 200)');});
+  el('circle',{cx:200,cy:200,r:6,fill:'#B8955A'});el('circle',{cx:200,cy:200,r:2.4,fill:'#0E1726'});
+  var timeEl=document.getElementById('dialTime'), dateEl=document.getElementById('dialDate');
+  var DAYS=['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
+  var MON=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+  function pad(x){return (x<10?'0':'')+x;}
+  function bgNow(){ // Belgrade time regardless of device zone
+    var d=new Date();
+    try{var s=d.toLocaleString('en-US',{timeZone:'Europe/Belgrade'});return new Date(s);}catch(e){return d;}
+  }
+  function tick(){
+    var d=bgNow(), ms=new Date().getMilliseconds();
+    var s=d.getSeconds()+ms/1000, mi=d.getMinutes()+s/60, h=(d.getHours()%12)+mi/60;
+    hh.setAttribute('transform','translate(200 200) rotate('+(h*30)+')');
+    mh.setAttribute('transform','translate(200 200) rotate('+(mi*6)+')');
+    sh.setAttribute('transform','translate(200 200) rotate('+(s*6)+')');
+    timeEl.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    dateEl.textContent=DAYS[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]+' · Beograd';
+    requestAnimationFrame(tick);
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){});}
+  tick();
+})();
+</script>
+</body>
+</html>
